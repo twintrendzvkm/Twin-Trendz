@@ -1,0 +1,9 @@
+{
+  "name": "twin-trendz-review-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {"dev": "netlify dev", "build": "node -e \"console.log('Static app ready for Netlify')\""},
+  "dependencies": {"@netlify/blobs": "^9.1.2"},
+  "devDependencies": {"netlify-cli": "^23.5.0"}
+}

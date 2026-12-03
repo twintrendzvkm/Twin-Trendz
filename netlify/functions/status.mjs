@@ -1,0 +1,2 @@
+import { json, requireAuth, store } from './_lib.mjs';
+export default async (req) => { try { requireAuth(req); const g = await store.get('google-oauth', { type: 'json' }); const s = await store.get('settings', { type: 'json' }) || {}; return json({ googleConnected: !!g?.refresh_token, aiConfigured: !!process.env.GEMINI_API_KEY, autoApprovalEnabled: !!s.autoApprovalEnabled, business: 'Twin Trendz Beauty Studio' }); } catch (e) { return json({ error: e.message }, e.status || 500); } };
